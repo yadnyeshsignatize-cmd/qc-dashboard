@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Signatize QC Dashboard</title>
+<style>
+:root{color-scheme:light;--ink:#19232b;--muted:#52616b;--line:#dce4e7;--teal:#0c5e58;--red:#a32934;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1360px;margin:auto;padding:32px clamp(16px,4vw,56px) 48px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.12;letter-spacing:-.035em}h2{font-size:21px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-top:5px solid var(--teal);padding:21px 0 17px}.brand{color:var(--teal);font-weight:750;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.meta{color:var(--muted);margin-top:8px}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:12px;margin:7px 0 20px}.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px}.metric{padding:12px 16px}.metric span{display:block;color:var(--muted);font-weight:600}.metric strong{font-size:27px}.metric.pending strong{color:var(--red)}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}.field{display:grid;gap:5px;font-weight:650}.field input{width:min(360px,78vw)}input,select,button{font:inherit;border:1px solid #a5b4bc;border-radius:7px;padding:8px 11px;background:#fff;color:var(--ink)}button{cursor:pointer;font-weight:700}button.primary{background:var(--teal);border-color:var(--teal);color:#fff}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #1868a1;outline-offset:2px}.panel{margin-bottom:18px;overflow:hidden}.panel h2{padding:15px 17px;border-bottom:1px solid var(--line)}.panel.pending h2{color:var(--red);background:#fff4f4}.panel.resolved h2{color:var(--teal);background:#eef8f5}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:830px}th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted);background:#f8fafb}tr:last-child td{border-bottom:0}.pending tbody td:first-child{border-left:4px solid #cd6570}.defect{font-weight:750}.pending .defect{color:var(--red)}small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}.status{margin:0 0 12px;color:var(--muted);min-height:1.5em}.status.error{color:var(--red);font-weight:700}.empty{padding:15px 17px;color:var(--muted)}a{color:#0c605b;font-weight:700}time{white-space:nowrap}.dates{min-width:151px}@media(max-width:520px){header{align-items:flex-start}.summary{grid-template-columns:1fr 1fr}}
+
+@media(max-width:940px){
+  .scroll{overflow:visible}table{min-width:0;display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody,tr,td{display:block}tbody{padding:10px}tr{border:1px solid var(--line);border-radius:9px;margin-bottom:10px;padding:7px;background:#fff}tr:last-child{margin-bottom:0}
+  .pending tbody tr{border-left:4px solid #cd6570}.pending tbody td:first-child{border-left:0}
+  td{padding:6px 8px;border:0;overflow-wrap:anywhere}td+td{border-top:1px solid #eef1f2}td::before{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
+  td:nth-child(2)::before{content:'Factory'}td:nth-child(3)::before{content:'Product / model'}td:nth-child(4)::before{content:'Inspection'}td:nth-child(5)::before{content:'Submitted'}
+  .resolved td:nth-child(6)::before{content:'Resolved at'}.dates{min-width:0}time{white-space:normal}.toolbar,.field,.field input,.field select{max-width:100%}
+}
+
+.factory-list{padding:0 14px}.factory-group{border-bottom:1px solid var(--line)}.factory-group:last-child{border-bottom:0}
+.factory-group summary{cursor:pointer;padding:14px 8px;font-size:16px;font-weight:750;overflow-wrap:anywhere}.factory-group summary:focus-visible{outline:3px solid #1868a1;outline-offset:-2px}.pending .factory-group summary{color:var(--red)}.resolved .factory-group summary{color:var(--teal)}.factory-group:not([open]) > .scroll{display:none}.factory-group[open] summary{border-bottom:1px solid var(--line)}.factory-group .scroll{margin-bottom:8px}
+.rate-tools{display:flex;gap:12px;flex-wrap:wrap;padding:12px 17px 0}.rates table,.checks table{min-width:640px}.rate-note{padding:6px 17px 14px;color:var(--muted);font-size:13px}
+.bar{display:block;height:6px;border-radius:3px;background:#e8eef0;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.worse{color:var(--red);font-weight:700}.better{color:var(--teal);font-weight:700}.flag{color:#8a5a00;font-weight:700}
+.trend{display:flex;gap:8px;align-items:flex-end;padding:14px 17px 4px;overflow-x:auto}.trend div{flex:1;min-width:58px;text-align:center;font-size:12px;color:var(--muted)}.trend b{display:block;margin:0 auto 4px;width:70%;background:#cd6570;border-radius:4px 4px 0 0;min-height:2px}.trend strong{display:block;color:var(--ink);font-size:13px}
+@media(max-width:940px){.rates table,.checks table{display:table;min-width:0}.rates thead,.checks thead{position:static;width:auto;height:auto;clip-path:none}.rates tbody,.checks tbody{display:table-row-group;padding:0}.rates tr,.checks tr{display:table-row;border:0;padding:0;margin:0;background:none}.rates td,.checks td{display:table-cell;border-bottom:1px solid var(--line)}.rates td::before,.checks td::before{content:none}}
+.rate-tools{align-items:flex-end}.top table{min-width:0;display:table}.top thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none}.top tbody{display:table-row-group;padding:0}.top tr{display:table-row;border:0;padding:0;margin:0}.top td{display:table-cell;border-bottom:1px solid var(--line);border-top:0}.top td::before{content:none!important}
+#photo{max-width:min(900px,96vw);max-height:94vh}#photo img{display:block;max-width:100%;max-height:70vh;margin:10px auto 16px;border-radius:8px}#photo img.preview{width:min(420px,84vw);object-fit:contain}.linkbtn{background:none;border:0;padding:4px 0;min-height:0;color:var(--link,#0b5f56);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer}
+[hidden]{display:none!important}.login{max-width:420px;padding:20px;margin-top:8px}.login form{display:grid;gap:12px;margin-top:10px}.login input{text-transform:uppercase;letter-spacing:.08em}.who{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+dialog{border:1px solid var(--line);border-radius:13px;padding:20px;max-width:min(440px,92vw);color:var(--ink)}dialog::backdrop{background:rgba(20,30,36,.45)}dialog p{margin:6px 0 16px;overflow-wrap:anywhere}.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.remark{color:var(--ink);background:#f3f6f6;border-radius:6px;padding:4px 8px;white-space:pre-wrap;overflow-wrap:anywhere}.panel h3{font-size:16px;margin:0;padding:14px 17px 4px}.count{font-weight:600;color:var(--muted)}td button{margin-top:6px}
+.top td:first-child{font-weight:700}@media(max-width:620px){.wide{display:none!important}}
+</style>
+</head>
+<body><main>
+<header><div><p class="brand">Signatize</p><h1>Factory QC Dashboard</h1><p class="meta" id="updated">Loading inspection data…</p><p class="meta" id="latest"></p></div><div class="who" id="who" hidden><span id="userName" class="count"></span><button id="signout" type="button">Change person</button><button id="refresh" type="button">Refresh</button></div></header>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel login" id="login" hidden><h2 style="padding:0;border:0">Enter your code</h2><p class="count">Your personal code comes from the QC dashboard owner. This phone or computer remembers it.</p><form id="loginForm"><label class="field">Code<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345" required></label><button class="primary" type="submit">Open dashboard</button></form></section>
+<div id="app" hidden>
+
+<div class="summary" aria-label="Defect totals"><div class="metric pending"><span>Pending defects</span><strong id="pendingCount">—</strong></div><div class="metric"><span>Resolved defects</span><strong id="resolvedCount">—</strong></div></div>
+<div class="toolbar"><label class="field">Search defects<input type="search" id="search" placeholder="Defect, factory, model, product or leader"></label><label class="field">Factory<select id="factory"><option value="">All factories</option></select></label></div>
+<section class="panel rates" aria-labelledby="ratesTitle"><h2 id="ratesTitle">Defect rate</h2><div class="rate-tools"><label class="field">Group by<select id="groupBy"><option value="factory">Factory</option><option value="department">Department</option><option value="product">Product</option><option value="lead">Team leader</option><option value="model">Model</option></select></label><label class="field">Period<select id="period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option><option value="custom">Choose dates</option></select></label><label class="field custom" hidden>From<input type="date" id="from"></label><label class="field custom" hidden>To<input type="date" id="to"></label><button type="button" id="csvChecks">Download checks</button><button type="button" id="csvDefects">Download defects</button></div><div id="trend" class="trend" aria-label="Faulty % by week, last 8 weeks"></div><div id="rates" class="scroll" tabindex="0"></div><p class="rate-note">Faulty % = faulty pieces ÷ pieces checked, counted once per inspection, including inspections with no defects. Change compares the last 7 days with the 7 days before. Weeks go by inspection date. Entries with missing or impossible numbers are left out and listed under Needs checking. The period, search and factory filter apply to these tables and to the downloads. Downloads open in Excel.</p></section>
+<section class="panel top" aria-labelledby="topTitle"><h2 id="topTitle">Most common defects</h2><div id="top" class="scroll" tabindex="0"></div><p class="rate-note">Counts how many times each defect was reported in the chosen period. The form asks for one faulty total per check, so faulty pieces cannot be split by defect.</p></section>
+<section class="panel checks" aria-labelledby="checksTitle"><h2 id="checksTitle">Needs checking</h2><div id="checks" class="scroll" tabindex="0"></div></section>
+<section class="panel pending" aria-labelledby="pendingTitle"><h2 id="pendingTitle">Pending defects</h2><div id="pending" class="scroll" tabindex="0" aria-labelledby="pendingTitle"></div></section>
+<section class="panel resolved" aria-labelledby="resolvedTitle"><h2 id="resolvedTitle">Resolved defects</h2><div id="resolved" class="scroll" tabindex="0" aria-labelledby="resolvedTitle"></div></section>
+</div>
+<dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText"></p><div class="row"><button type="button" id="askNo">Cancel</button><button type="button" class="primary" id="askYes"></button></div></dialog>
+<dialog id="photo" aria-labelledby="photoTitle"><h2 id="photoTitle"></h2><p id="photoText" role="status"></p><img id="photoImg" alt="" hidden><div class="row"><button type="button" id="photoClose">Close</button></div></dialog>
+</main><script>
+// This same file is also the website copy (GitHub Pages). There google.script does not exist, so the same calls go to the script's address.
+// credentials:'omit' sends no Google account, which is what makes the website link work on phones with several accounts.
+const API='https://script.google.com/macros/s/AKfycbzrTO_eSRluTpvrTqKgJpD47OvzIqoQclX_PGhBrlatn06-WyM3FMT4aBcR5Mq7ar-jcg/exec';
+if(!(window.google&&google.script))window.google={script:{get run(){
+  let ok=()=>{},no=()=>{};
+  const run={withSuccessHandler(f){ok=f;return run;},withFailureHandler(f){no=f;return run;}};
+  for(const name of ['getDashboard','resolveDefect','reopenDefect','getPhoto'])run[name]=(...args)=>{
+    fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({name,args})}).then(r=>r.json())
+      .catch(()=>{throw new Error('Could not reach the dashboard. Check the internet connection and press Refresh.');})
+      .then(out=>{if(out.error)throw new Error(out.error);return out.data;}).then(ok,no);
+  };
+  return run;
+}}};
+const get = id => document.getElementById(id);
+const state = {data:null, busy:false, code:'', action:null};
+const day=864e5, KEY='signatizeQcCode';
+function remember(v){try{v===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,v);}catch(e){}}
+function recall(){try{return localStorage.getItem(KEY)||'';}catch(e){return '';}}
+function node(tag,text,css){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(css)el.className=css;return el;}
+function note(el,text){if(text)el.append(node('small',text));}
+function setStatus(text,error){get('status').textContent=text;get('status').classList.toggle('error',!!error);}
+function loading(value){state.busy=value;get('refresh').disabled=value;document.querySelectorAll('.act').forEach(button=>button.disabled=value);}
+function accept(data,message){
+  state.data=data;
+  const selected=get('factory').value;
+  const names=[...new Set([...data.pending,...data.resolved,...(data.inspections||[])].map(issue=>issue.factory).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  get('factory').replaceChildren(new Option('All factories',''),...names.map(name=>new Option(name,name)));
+  if(names.includes(selected))get('factory').value=selected;
+  remember(state.code);get('login').hidden=true;get('app').hidden=false;get('who').hidden=false;get('userName').textContent=data.user;
+  get('updated').textContent='Last refreshed '+data.updated+' IST';
+  get('latest').textContent=data.latest?'Latest defect submitted '+data.latest+' IST':'';
+  get('pendingCount').textContent=data.pending.length;
+  get('resolvedCount').textContent=data.resolved.length;
+  loading(false);render();setStatus(message||'');preloadPhotos();
+}
+function failure(error){
+  loading(false);
+  const text=error&&error.message?error.message:'The dashboard could not be updated. Try Refresh.';
+  if(text.includes('ACCESS:')){const had=state.code;remember(null);showLogin();setStatus(had?'This code is not recognised or was switched off. Check it and try again.':'',true);}
+  else setStatus(text,true);
+}
+function showLogin(){state.code='';state.data=null;photoCache.clear();get('app').hidden=true;get('who').hidden=true;get('login').hidden=false;get('updated').textContent='Private to the QC team';get('latest').textContent='';for(const id of ['trend','rates','top','checks','pending','resolved'])get(id).replaceChildren();}
+function server(done){return google.script.run.withSuccessHandler(done).withFailureHandler(failure);}
+function fetchDashboard(){if(state.busy||!state.code)return;loading(true);setStatus('Loading…');server(data=>accept(data)).getDashboard(state.code);}
+function ask(title,text,yes,action){get('askTitle').textContent=title;get('askText').textContent=text;get('askYes').textContent=yes;state.action=action;get('ask').showModal();}
+let photoRun=0;
+const photoCache=new Map(); // photos already fetched on this page, so the same photo opens at once next time
+function loadPhoto(id,small){
+  const key=(small?'small ':'full ')+id;
+  if(!photoCache.has(key)){
+    const old=[...photoCache.keys()].filter(k=>k.startsWith('full '));
+    if(!small&&old.length>4)photoCache.delete(old[0]);
+    photoCache.set(key,new Promise((ok,no)=>google.script.run.withSuccessHandler(p=>ok(p&&'data:'+p.type+';base64,'+p.data)).withFailureHandler(e=>{photoCache.delete(key);no(e);}).getPhoto(state.code,id,!!small)));
+  }
+  return photoCache.get(key);
+}
+const photoId=url=>(url.match(/[\w-]{20,}/)||[''])[0];
+function openPhoto(url,title){
+  const run=++photoRun,id=photoId(url),img=get('photoImg'),say=t=>{get('photoText').textContent=t;get('photoText').hidden=!t;};
+  let shown='';
+  const show=(src,kind)=>{if(run!==photoRun||shown==='full')return;shown=kind;img.className=kind;img.alt='Photo of '+title;img.src=src;img.hidden=false;say(kind==='full'?'':'Quick preview. Sharp photo is loading…');};
+  const bad=text=>{if(run===photoRun)say(shown?'Only the small preview can be shown here.':text);};
+  img.hidden=true;img.removeAttribute('src');get('photoTitle').textContent=title;say('Loading photo…');get('photo').showModal();
+  loadPhoto(id,true).then(src=>{if(src)show(src,'preview');}).catch(()=>{});
+  loadPhoto(id,false).then(src=>{const big=new Image();big.onload=()=>show(src,'full');big.onerror=()=>bad('This phone or browser cannot show this type of photo.');big.src=src;})
+    .catch(e=>{if(run!==photoRun)return;if(String(e&&e.message||e).includes('ACCESS:')){get('photo').close();failure(e);}else bad('The photo could not be opened. It may have been deleted from Drive.');});
+}
+// Fetches the small previews of the newest pending photos in the background
+function preloadPhotos(){[...new Set(state.data.pending.flatMap(x=>x.photos).map(photoId).filter(Boolean))].slice(0,6).forEach(id=>loadPhoto(id,true).catch(()=>{}));}
+
+function change(issue,resolve){
+  if(state.busy)return;
+  ask(resolve?'Mark as resolved?':'Reopen this defect?','“'+issue.defect+'” · '+[issue.factory,issue.model].filter(Boolean).join(' · ')+'. This is saved under '+state.data.user+'.',resolve?'Mark resolved':'Reopen',()=>{
+    loading(true);setStatus('Saving…');
+    const run=server(data=>accept(data,resolve?'Defect marked resolved. You can reopen it from Resolved defects.':'Defect reopened. It is back in Pending defects.'));
+    if(resolve)run.resolveDefect(state.code,issue.id);else run.reopenDefect(state.code,issue.id);
+  });
+}
+const pct=x=>x==null?'—':(x*100).toFixed(1)+'%';
+function agg(list){let n=0,c=0,f=0;list.forEach(i=>{n++;if(i.checked!=null&&i.faulty!=null&&i.checked>=0&&i.faulty>=0&&i.faulty<=i.checked){c+=i.checked;f+=i.faulty;}});return{n,c,f,rate:c>0?f/c:null};}
+function inspectionMatches(i,factory,search){return(!factory||i.factory===factory)&&(!search||[i.factory,i.location,i.department,i.model,i.product,i.lead,i.lot,...(i.names||[])].some(v=>String(v).toLowerCase().includes(search)));}
+function range(){
+  if(get('period').value==='custom'){const at=(id,add)=>{const v=get(id).value;return v?Date.parse(v+'T00:00:00+05:30')+add:null;};return{from:at('from',0)??0,to:at('to',day)??Infinity};}
+  const n=Number(get('period').value);return{from:n?Date.now()-n*day:0,to:Infinity};
+}
+function renderRates(factory,search){
+  const now=Date.now(),{from,to}=range(),by=get('groupBy').value,label=i=>(by==='department'?[i.factory,i.department].filter(Boolean).join(' – '):i[by])||'Not given';
+  const all=(state.data.inspections||[]).filter(i=>inspectionMatches(i,factory,search));
+  const inPeriod=all.filter(i=>i.t>=from&&i.t<to);
+  const trend=get('trend');trend.replaceChildren();
+  const weeks=[];for(let w=7;w>=0;w--){const end=now-w*7*day,start=end-7*day;weeks.push({start,a:agg(all.filter(i=>i.t>=start&&i.t<end))});}
+  const max=Math.max(0.0001,...weeks.map(w=>w.a.rate||0));
+  weeks.forEach(w=>{const d=node('div');const b=node('b');b.style.height=Math.round(60*(w.a.rate||0)/max)+2+'px';d.append(b,node('strong',pct(w.a.rate)),document.createTextNode(new Date(w.start+day).toLocaleDateString('en-IN',{day:'2-digit',month:'short'})));d.title=w.a.n+' inspections';trend.append(d);});
+  const box=get('rates');box.replaceChildren();
+  if(!inPeriod.length){box.append(node('p','No inspections in this view yet.','empty'));}
+  else{
+    const groups=new Map();inPeriod.forEach(i=>{const k=label(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i);});
+    const rows=[...groups].map(([name,list])=>{const g=all.filter(i=>label(i)===name);return{name,a:agg(list),last:agg(g.filter(i=>i.t>=now-7*day)),prev:agg(g.filter(i=>i.t>=now-14*day&&i.t<now-7*day))};})
+      .sort((x,y)=>(y.a.rate==null?-1:y.a.rate)-(x.a.rate==null?-1:x.a.rate));
+    const top=Math.max(0.0001,...rows.map(r=>r.a.rate||0));
+    const table=node('table'),head=table.createTHead().insertRow();
+    [get('groupBy').selectedOptions[0].textContent,'Inspections','Checked','Faulty','Faulty %','Last 7 days','Previous 7 days','Change'].forEach(l=>{const th=node('th',l);th.scope='col';head.append(th);});
+    const body=table.createTBody();
+    rows.forEach(r=>{const tr=body.insertRow();tr.insertCell().append(node('strong',r.name));
+      [r.a.n,r.a.c,r.a.f].forEach(v=>tr.insertCell().textContent=v);
+      const rc=tr.insertCell();rc.append(node('strong',pct(r.a.rate)));const bar=node('span',undefined,'bar'),fill=node('i');fill.style.width=Math.round(100*(r.a.rate||0)/top)+'%';bar.append(fill);rc.append(bar);
+      tr.insertCell().textContent=pct(r.last.rate);tr.insertCell().textContent=pct(r.prev.rate);
+      const ch=tr.insertCell();
+      if(r.last.rate==null||r.prev.rate==null)ch.textContent='—';
+      else{const d=(r.last.rate-r.prev.rate)*100;if(d>0.05){ch.textContent='▲ +'+d.toFixed(1)+' pts';ch.className='worse';}else if(d<-0.05){ch.textContent='▼ '+d.toFixed(1)+' pts';ch.className='better';}else ch.textContent='Same';}});
+    box.append(table);
+  }
+  const checks=get('checks');checks.replaceChildren();
+  const flagged=all.filter(i=>i.flags&&i.sent>=from&&i.sent<to).sort((a,b)=>b.sent-a.sent).slice(0,50);
+  if(!flagged.length){checks.append(node('p','No data problems found in this view.','empty'));return;}
+  const t2=node('table'),h2=t2.createTHead().insertRow();
+  ['Problem','Submitted','Factory','Leader / product','Model · lot','Checked · faulty'].forEach(l=>{const th=node('th',l);th.scope='col';h2.append(th);});
+  const b2=t2.createTBody();
+  flagged.forEach(i=>{const tr=b2.insertRow();tr.insertCell().append(node('span',i.flags,'flag'));tr.insertCell().append(node('time',i.submitted+' IST'));tr.insertCell().textContent=i.factory;
+    tr.insertCell().textContent=[i.lead,i.product].filter(Boolean).join(' · ');tr.insertCell().textContent=[i.model,i.lot&&'Lot '+i.lot,i.lotQty&&'Lot quantity '+i.lotQty].filter(Boolean).join(' · ');
+    tr.insertCell().textContent=[i.checked,i.faulty].map(v=>v==null?'—':v).join(' · ');});
+  checks.append(t2);
+}
+function renderTop(issues){
+  const box=get('top'),groups=new Map();box.replaceChildren();
+  issues.forEach(i=>{const k=i.defect.trim().toLowerCase();if(!groups.has(k))groups.set(k,{name:i.defect,n:0,open:0,products:new Set(),factories:new Set()});const g=groups.get(k);g.n++;if(!i.resolved)g.open++;g.products.add(i.product);g.factories.add(i.factory);});
+  if(!groups.size){box.append(node('p','No defects in this view yet.','empty'));return;}
+  const rows=[...groups.values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name)),max=rows[0].n;
+  const table=node('table'),head=table.createTHead().insertRow();
+  [['Defect'],['Times reported'],['Still pending'],['Product','wide'],['Factory','wide']].forEach(([l,c])=>{const th=node('th',l,c);th.scope='col';head.append(th);});
+  const body=table.createTBody();
+  rows.slice(0,15).forEach(r=>{const tr=body.insertRow();tr.insertCell().textContent=r.name;const c=tr.insertCell();c.append(node('strong',r.n+' ('+Math.round(100*r.n/issues.length)+'%)'));const bar=node('span',undefined,'bar'),fill=node('i');fill.style.width=Math.round(100*r.n/max)+'%';bar.append(fill);c.append(bar);tr.insertCell().textContent=r.open;[r.products,r.factories].forEach(s=>{const x=tr.insertCell();x.className='wide';x.textContent=[...s].filter(Boolean).join(', ');});});
+  box.append(table);
+  if(rows.length>15)box.append(node('p','Showing the top 15 of '+rows.length+'. Download defects has all of them.','empty'));
+}
+function download(name,rows){
+  const cell=v=>{if(v&&v.code!==undefined)return/^\d[\d\-\/.eE ]*$/.test(v.code)?'"=""'+v.code+'"""':cell(v.code);let s=v==null?'':String(v);if(typeof v==='string'&&/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"';};
+  const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const a=node('a');a.href=url;a.download='signatize-qc-'+name+'-'+iso(Date.now())+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  setStatus((rows.length-1)+' rows downloaded.');
+}
+const iso=t=>new Date(t+198e5).toISOString().slice(0,10);
+function view(){
+  const search=get('search').value.trim().toLowerCase(),factory=get('factory').value,{from,to}=range(),d=state.data;
+  const matches=issue=>(!factory||issue.factory===factory)&&(!search||[issue.defect,issue.remark,issue.factory,issue.model,issue.product,issue.lot,issue.location,issue.lead,issue.department].some(v=>String(v||'').toLowerCase().includes(search)));
+  const pending=d.pending.filter(matches),resolved=d.resolved.filter(matches),dated=[...pending,...resolved].filter(i=>i.t>=from&&i.t<to);
+  return{search,factory,pending,resolved,dated,checks:(d.inspections||[]).filter(i=>inspectionMatches(i,factory,search)&&i.t>=from&&i.t<to)};
+}
+function exportChecks(){if(!state.data)return;download('checks',[['Check date','Submitted','Factory','Department','Team leader','Product','Model','Lot quantity','Checked','Machine checked','Faulty','Defects','Needs checking'],...view().checks.sort((a,b)=>a.t-b.t).map(i=>[iso(i.t),i.submitted,i.factory,i.department,i.lead,i.product,{code:i.model},i.lotQty,i.checked,i.machine,i.faulty,i.names.join('; '),i.flags])]);}
+function exportDefects(){if(!state.data)return;download('defects',[['Check date','Submitted','Defect','Remark','Factory','Department','Team leader','Product','Model','Table / line','Checked in this check','Faulty in this check','Status','Resolved at','Resolved by'],...view().dated.sort((a,b)=>a.t-b.t).map(i=>[iso(i.t),i.submitted,i.defect,i.remark,i.factory,i.department,i.lead,i.product,{code:i.model},{code:i.table},i.checked,i.faulty,i.resolved?'Resolved':'Pending',i.resolved,i.resolvedBy])]);}
+function render(){
+  if(!state.data)return;
+  const v=view();
+  document.querySelectorAll('.custom').forEach(el=>el.hidden=get('period').value!=='custom');
+  renderQueue('pending',v.pending,false);
+  renderQueue('resolved',v.resolved,true);
+  renderRates(v.factory,v.search);
+  renderTop(v.dated);
+}
+function renderQueue(id,issues,resolved){
+  const container=get(id);
+  const openFactories=new Set([...container.querySelectorAll('details[open]')].map(group=>group.dataset.factory));
+  container.replaceChildren();
+  if(!issues.length){container.append(node('p','No '+id+' defects match this view.','empty'));return;}
+  const factories=new Map();
+  for(const issue of issues){
+    const name=issue.factory||'Factory not specified';
+    if(!factories.has(name))factories.set(name,[]);
+    factories.get(name).push(issue);
+  }
+  const list=node('div',undefined,'factory-list');
+  for(const [name,records] of factories){
+    const group=node('details',undefined,'factory-group');
+    group.dataset.factory=name;
+    group.open=openFactories.has(name);
+    const summary=node('summary',name+' ');summary.append(node('span','('+records.length+(resolved?' resolved)':' pending)'),'count'));
+    const inner=node('div',undefined,'scroll');
+    inner.append(renderFactoryTable(records,resolved,name));
+    group.append(summary,inner);
+    list.append(group);
+  }
+  container.append(list);
+}
+function renderFactoryTable(issues,resolved,name){
+  const table=node('table'), header=table.createTHead().insertRow();
+  table.setAttribute('aria-label',name+' '+(resolved?'resolved':'pending')+' defects');
+  ['Defect','Factory','Product / model','Inspection','Submitted',resolved?'Resolved at':'Action'].forEach(label=>{const th=node('th',label);th.scope='col';header.append(th);});
+  const body=table.createTBody();
+  for(const issue of issues){
+    const row=body.insertRow();
+    const defect=row.insertCell();defect.append(node('span',issue.defect,'defect'));if(issue.flags){const w=node('small');w.append(node('span','⚠ '+issue.flags,'flag'));defect.append(w);}
+    if(issue.remark)defect.append(node('small','Remark: '+issue.remark,'remark'));
+    if(issue.photos.length){const line=node('small');issue.photos.forEach((url,n)=>{const link=node('button',issue.photos.length>1?'Photo '+(n+1):'View photo','linkbtn');link.type='button';link.onclick=()=>openPhoto(url,issue.defect);if(n)line.append(' · ');line.append(link);});defect.append(line);}
+    if(issue.reopened)note(defect,issue.reopened);
+    const factory=row.insertCell();factory.textContent=issue.factory||'—';note(factory,[issue.location,issue.department].filter(Boolean).join(' · '));
+    const product=row.insertCell();product.textContent=issue.product||'—';note(product,issue.model?'Model '+issue.model:'');note(product,issue.lot?'Lot '+issue.lot:'');note(product,issue.lotQty?'Lot quantity '+issue.lotQty:'');
+    const inspection=row.insertCell();inspection.textContent=issue.lead||'—';note(inspection,[issue.checked&&'Checked '+issue.checked,issue.machine&&'Machine checked '+issue.machine,issue.faulty&&'Faulty '+issue.faulty].filter(Boolean).join(' · '));note(inspection,[issue.inspected&&'Inspected '+issue.inspected,issue.table&&(['Dipping','Printing'].includes(issue.product)?'Table / line ':'Table ')+issue.table].filter(Boolean).join(' · '));
+    const submitted=row.insertCell();submitted.className='dates';submitted.append(node('time',issue.submitted+' IST'));
+    const action=row.insertCell();
+    if(resolved){action.append(node('time',issue.resolved+' IST'));note(action,issue.resolvedBy?'By '+issue.resolvedBy:'');}
+    const button=node('button',resolved?'Reopen':'Mark resolved',resolved?'act':'primary act');button.type='button';button.disabled=state.busy;button.addEventListener('click',()=>change(issue,!resolved));action.append(button);
+  }
+  return table;
+}
+get('refresh').addEventListener('click',fetchDashboard);
+get('search').addEventListener('input',render);
+get('factory').addEventListener('change',render);
+get('groupBy').addEventListener('change',render);
+get('period').addEventListener('change',render);
+get('from').addEventListener('change',render);
+get('to').addEventListener('change',render);
+get('csvChecks').addEventListener('click',exportChecks);
+get('csvDefects').addEventListener('click',exportDefects);
+get('askNo').addEventListener('click',()=>get('ask').close());
+get('askYes').addEventListener('click',()=>{get('ask').close();const run=state.action;state.action=null;if(run)run();});
+get('signout').addEventListener('click',()=>{if(state.busy)return;remember(null);showLogin();setStatus('');});
+get('loginForm').addEventListener('submit',e=>{e.preventDefault();if(state.busy)return;state.code=get('code').value.trim();get('code').value='';fetchDashboard();});
+state.code=recall();
+if(state.code)fetchDashboard();else showLogin();
+
+get('photoClose').onclick=()=>get('photo').close();get('photo').addEventListener('close',()=>{photoRun++;get('photoImg').removeAttribute('src');});
+</script></body></html>
