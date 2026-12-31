@@ -8,7 +8,7 @@
 <title>Signatize QC Dashboard</title>
 <style>
 :root{color-scheme:light;--ink:#19232b;--muted:#52616b;--line:#dce4e7;--teal:#0c5e58;--red:#a32934;--paper:#fff}
-*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1360px;margin:auto;padding:32px clamp(16px,4vw,56px) 48px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.12;letter-spacing:-.035em}h2{font-size:21px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-top:5px solid var(--teal);padding:21px 0 17px}.brand{color:var(--teal);font-weight:750;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.meta{color:var(--muted);margin-top:8px}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:12px;margin:7px 0 20px}.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px}.metric{padding:12px 16px}.metric span{display:block;color:var(--muted);font-weight:600}.metric strong{font-size:27px}.metric.pending strong{color:var(--red)}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}.field{display:grid;gap:5px;font-weight:650}.field input{width:min(360px,78vw)}input,select,button{font:inherit;border:1px solid #a5b4bc;border-radius:7px;padding:8px 11px;background:#fff;color:var(--ink)}button{cursor:pointer;font-weight:700}button.primary{background:var(--teal);border-color:var(--teal);color:#fff}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #1868a1;outline-offset:2px}.panel{margin-bottom:18px;overflow:hidden}.panel h2{padding:15px 17px;border-bottom:1px solid var(--line)}.panel.pending h2{color:var(--red);background:#fff4f4}.panel.resolved h2{color:var(--teal);background:#eef8f5}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:830px}th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted);background:#f8fafb}tr:last-child td{border-bottom:0}.pending tbody td:first-child{border-left:4px solid #cd6570}.defect{font-weight:750}.pending .defect{color:var(--red)}small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}.status{margin:0 0 12px;color:var(--muted);min-height:1.5em}.status.error{color:var(--red);font-weight:700}.empty{padding:15px 17px;color:var(--muted)}a{color:#0c605b;font-weight:700}time{white-space:nowrap}.dates{min-width:151px}@media(max-width:520px){header{align-items:flex-start}.summary{grid-template-columns:1fr 1fr}}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1360px;margin:auto;padding:32px clamp(16px,4vw,56px) 48px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.12;letter-spacing:-.035em}h2{font-size:21px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-top:5px solid var(--teal);padding:21px 0 17px}.brand{color:var(--teal);font-weight:750;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.meta{color:var(--muted);margin-top:8px}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,190px));gap:12px;margin:7px 0 20px}.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px}.metric{padding:12px 16px}.metric span{display:block;color:var(--muted);font-weight:600}.metric strong{font-size:27px}.metric.pending strong{color:var(--red)}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}.field{display:grid;gap:5px;font-weight:650}.field input{width:min(360px,78vw)}input,select,button{font:inherit;border:1px solid #a5b4bc;border-radius:7px;padding:8px 11px;background:#fff;color:var(--ink)}button{cursor:pointer;font-weight:700}button.primary{background:var(--teal);border-color:var(--teal);color:#fff}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #1868a1;outline-offset:2px}.panel{margin-bottom:18px;overflow:hidden}.panel h2{padding:15px 17px;border-bottom:1px solid var(--line)}.panel.pending h2{color:var(--red);background:#fff4f4}.panel.resolved h2{color:var(--teal);background:#eef8f5}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:830px}th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted);background:#f8fafb}tr:last-child td{border-bottom:0}.pending tbody td:first-child{border-left:4px solid #cd6570}.defect{font-weight:750}.pending .defect{color:var(--red)}small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}.status{margin:0 0 12px;color:var(--muted);min-height:1.5em}.status.error{color:var(--red);font-weight:700}.empty{padding:15px 17px;color:var(--muted)}a{color:#0c605b;font-weight:700}time{white-space:nowrap}.dates{min-width:151px}@media(max-width:520px){header{align-items:flex-start}.summary{grid-template-columns:1fr 1fr}}
 
 @media(max-width:940px){
   .scroll{overflow:visible}table{min-width:0;display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -41,6 +41,7 @@ dialog{border:1px solid var(--line);border-radius:13px;padding:20px;max-width:mi
 .workbar{position:sticky;bottom:10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fff;border:2px solid var(--teal);border-radius:12px;padding:11px 15px;box-shadow:0 6px 22px rgba(20,30,36,.2)}
 body.working .status:not(:empty){position:sticky;top:0;z-index:2;background:#f3f6f6;padding:8px 0}
 @media(max-width:620px){.work-tools{grid-template-columns:1fr}.work-tools .extra{display:grid}.workbar button{min-height:44px}}
+.again{color:var(--red);font-weight:700}.auto{padding:4px 17px 0;color:var(--muted)}
 </style>
 </head>
 <body><main>
@@ -49,12 +50,13 @@ body.working .status:not(:empty){position:sticky;top:0;z-index:2;background:#f3f
 <section class="panel login" id="login" hidden><h2 style="padding:0;border:0">Enter your code</h2><p class="count">Your personal code comes from the QC dashboard owner. This phone or computer remembers it.</p><form id="loginForm"><label class="field">Code<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345" required></label><button class="primary" type="submit">Open dashboard</button></form></section>
 <div id="app" hidden>
 
-<div class="summary" aria-label="Defect totals"><div class="metric pending"><span>Pending defects</span><strong id="pendingCount">—</strong></div><div class="metric"><span>Resolved defects</span><strong id="resolvedCount">—</strong></div></div>
+<div class="summary" aria-label="Defect totals"><div class="metric pending"><span>Pending defects</span><strong id="pendingCount">—</strong></div><div class="metric"><span>Repeat problems</span><strong id="repeatCount">—</strong></div><div class="metric"><span>Resolved defects</span><strong id="resolvedCount">—</strong></div></div>
 <nav class="tabs" aria-label="Dashboard sections"><button type="button" id="tabReport" aria-pressed="true">Full dashboard</button><button type="button" id="tabWork" aria-pressed="false">Resolve defects</button></nav>
 <div id="work" hidden>
 <section class="panel" aria-labelledby="workTitle"><h2 id="workTitle">Resolve defects</h2>
+<p class="auto">Defects close by themselves when later checks of the same model no longer show them. Mark one by hand only when you are sure it is fixed.</p>
 <div class="work-tools"><label class="field main">1. Location<select id="wLocation"></select></label><label class="field main">2. Department<select id="wDepartment"></select></label><label class="field main">3. Product<select id="wProduct"></select></label>
-<label class="field">Model<select id="wModel"></select></label><label class="field">Show<select id="wShow"><option value="pending">Pending</option><option value="resolved">Resolved</option></select></label><label class="field">Order<select id="wSort"><option value="old">Waiting longest first</option><option value="new">Newest first</option><option value="faulty">Most faulty pieces first</option></select></label></div>
+<label class="field">Model<select id="wModel"></select></label><label class="field">Show<select id="wShow"><option value="pending">Pending</option><option value="repeat">Repeat problems</option><option value="resolved">Resolved</option></select></label><label class="field">Order<select id="wSort"><option value="old">Waiting longest first</option><option value="new">Newest first</option><option value="faulty">Most faulty pieces first</option></select></label></div>
 <div class="work-line"><strong id="wCount" role="status"></strong><div class="row"><button type="button" id="wAll">Select all shown</button><button type="button" id="wClear">Clear filters</button></div></div></section>
 <div id="wList" class="cards"></div><p><button type="button" id="wMore" hidden>Show more</button></p>
 <div id="wBar" class="workbar" hidden><strong id="wBarText" role="status"></strong><div class="row"><button type="button" id="wNone"></button><button type="button" id="wSave" class="primary act"></button></div></div>
@@ -92,8 +94,15 @@ function node(tag,text,css){const el=document.createElement(tag);if(text!==undef
 function note(el,text){if(text)el.append(node('small',text));}
 function setStatus(text,error){get('status').textContent=text;get('status').classList.toggle('error',!!error);}
 function loading(value){state.busy=value;get('refresh').disabled=value;document.querySelectorAll('.act').forEach(button=>button.disabled=value);}
+// What the automatic closing knows about a defect: found again, came back, clean days so far, or how it was closed
+const again=i=>i.seen>1||!!i.back;
+function story(el,i){
+  if(i.resolved){note(el,i.how);return;}
+  if(again(i))el.append(node('small',[i.seen>1&&'Found again, '+i.seen+' times ('+i.seenDays+')',i.back&&'Came back after it was closed'].filter(Boolean).join(' · '),'again'));
+  if(i.need)note(el,i.clean?i.clean+' of '+i.need+' clean days done':'Closes after '+i.need+' clean '+(i.need===1?'day':'days'));
+}
 function accept(data,message){
-  state.data=data;
+  state.data=data;data.older=data.older||[];data.repeat=data.pending.filter(again);
   const selected=get('factory').value;
   const names=[...new Set([...data.pending,...data.resolved,...(data.inspections||[])].map(issue=>issue.factory).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   get('factory').replaceChildren(new Option('All factories',''),...names.map(name=>new Option(name,name)));
@@ -102,6 +111,7 @@ function accept(data,message){
   get('updated').textContent='Last refreshed '+data.updated+' IST';
   get('latest').textContent=data.latest?'Latest defect submitted '+data.latest+' IST':'';
   get('pendingCount').textContent=data.pending.length;
+  get('repeatCount').textContent=data.repeat.length;
   get('resolvedCount').textContent=data.resolved.length;
   loading(false);render();setStatus(message||'');preloadPhotos();
 }
@@ -195,7 +205,7 @@ function renderRates(factory,search){
 }
 function renderTop(issues){
   const box=get('top'),groups=new Map();box.replaceChildren();
-  issues.forEach(i=>{const k=i.defect.trim().toLowerCase();if(!groups.has(k))groups.set(k,{name:i.defect,n:0,open:0,products:new Set(),factories:new Set()});const g=groups.get(k);g.n++;if(!i.resolved)g.open++;g.products.add(i.product);g.factories.add(i.factory);});
+  issues.forEach(i=>{const k=i.defect.trim().toLowerCase();if(!groups.has(k))groups.set(k,{name:i.defect,n:0,open:0,products:new Set(),factories:new Set()});const g=groups.get(k);g.n++;if(!i.resolved&&!i.later)g.open++;g.products.add(i.product);g.factories.add(i.factory);});
   if(!groups.size){box.append(node('p','No defects in this view yet.','empty'));return;}
   const rows=[...groups.values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name)),max=rows[0].n;
   const table=node('table'),head=table.createTHead().insertRow();
@@ -215,11 +225,11 @@ const iso=t=>new Date(t+198e5).toISOString().slice(0,10);
 function view(){
   const search=get('search').value.trim().toLowerCase(),factory=get('factory').value,{from,to}=range(),d=state.data;
   const matches=issue=>(!factory||issue.factory===factory)&&(!search||[issue.defect,issue.remark,issue.factory,issue.model,issue.product,issue.lot,issue.location,issue.lead,issue.department].some(v=>String(v||'').toLowerCase().includes(search)));
-  const pending=d.pending.filter(matches),resolved=d.resolved.filter(matches),dated=[...pending,...resolved].filter(i=>i.t>=from&&i.t<to);
+  const pending=d.pending.filter(matches),resolved=d.resolved.filter(matches),dated=[...pending,...resolved,...d.older.filter(matches)].filter(i=>i.t>=from&&i.t<to);
   return{search,factory,pending,resolved,dated,checks:(d.inspections||[]).filter(i=>inspectionMatches(i,factory,search)&&i.t>=from&&i.t<to)};
 }
 function exportChecks(){if(!state.data)return;download('checks',[['Check date','Submitted','Factory','Department','Team leader','Product','Model','Lot quantity','Checked','Machine checked','Faulty','Defects','Needs checking'],...view().checks.sort((a,b)=>a.t-b.t).map(i=>[iso(i.t),i.submitted,i.factory,i.department,i.lead,i.product,{code:i.model},i.lotQty,i.checked,i.machine,i.faulty,i.names.join('; '),i.flags])]);}
-function exportDefects(){if(!state.data)return;download('defects',[['Check date','Submitted','Defect','Remark','Factory','Department','Team leader','Product','Model','Table / line','Checked in this check','Faulty in this check','Status','Resolved at','Resolved by'],...view().dated.sort((a,b)=>a.t-b.t).map(i=>[iso(i.t),i.submitted,i.defect,i.remark,i.factory,i.department,i.lead,i.product,{code:i.model},{code:i.table},i.checked,i.faulty,i.resolved?'Resolved':'Pending',i.resolved,i.resolvedBy])]);}
+function exportDefects(){if(!state.data)return;download('defects',[['Check date','Submitted','Defect','Remark','Factory','Department','Team leader','Product','Model','Table / line','Checked in this check','Faulty in this check','Status','Resolved at','Resolved by','How it closed','Times found'],...view().dated.sort((a,b)=>a.t-b.t).map(i=>[iso(i.t),i.submitted,i.defect,i.remark,i.factory,i.department,i.lead,i.product,{code:i.model},{code:i.table},i.checked,i.faulty,i.resolved?'Resolved':i.later?'Found again on '+i.later:'Pending',i.resolved,i.resolvedBy,i.how,i.seen])]);}
 function render(){
   if(!state.data)return;
   const v=view();
@@ -265,6 +275,7 @@ function renderFactoryTable(issues,resolved,name){
     if(issue.remark)defect.append(node('small','Remark: '+issue.remark,'remark'));
     if(issue.photos.length){const line=node('small');issue.photos.forEach((url,n)=>{const link=node('button',issue.photos.length>1?'Photo '+(n+1):'View photo','linkbtn');link.type='button';link.onclick=()=>openPhoto(url,issue.defect);if(n)line.append(' · ');line.append(link);});defect.append(line);}
     if(issue.reopened)note(defect,issue.reopened);
+    story(defect,issue);
     const factory=row.insertCell();factory.textContent=issue.factory||'—';note(factory,[issue.location,issue.department].filter(Boolean).join(' · '));
     const product=row.insertCell();product.textContent=issue.product||'—';note(product,issue.model?'Model '+issue.model:'');note(product,issue.lot?'Lot '+issue.lot:'');note(product,issue.lotQty?'Lot quantity '+issue.lotQty:'');
     const inspection=row.insertCell();inspection.textContent=issue.lead||'—';note(inspection,[issue.checked&&'Checked '+issue.checked,issue.machine&&'Machine checked '+issue.machine,issue.faulty&&'Faulty '+issue.faulty].filter(Boolean).join(' · '));note(inspection,[issue.inspected&&'Inspected '+issue.inspected,issue.table&&(['Dipping','Printing'].includes(issue.product)?'Table / line ':'Table ')+issue.table].filter(Boolean).join(' · '));
@@ -302,13 +313,13 @@ function workIssues(changed){
 function daysSince(t){return Math.round((Date.parse(iso(Date.now()))-Date.parse(iso(t)))/day);}
 function renderWork(changed){
   if(!state.data)return;
-  const issues=workIssues(changed),resolved=get('wShow').value==='resolved',cards=new Map(),order=get('wSort').value;
+  const issues=workIssues(changed),resolved=get('wShow').value==='resolved',cards=new Map(),order=get('wSort').value,show=get('wShow').value;
   issues.forEach(i=>{const k=JSON.stringify([i.timestamp,i.location,i.department,i.product,i.lead,i.model,i.table]);if(!cards.has(k))cards.set(k,[]);cards.get(k).push(i);});
   const list=[...cards.values()].sort((a,b)=>order==='old'?a[0].timestamp-b[0].timestamp:(order==='faulty'?(Number(b[0].faulty)||0)-(Number(a[0].faulty)||0):0)||b[0].timestamp-a[0].timestamp);
   const shown=list.slice(0,state.limit),ids=new Set(shown.flat().map(i=>i.id));
   state.picked.forEach(id=>{if(!ids.has(id))state.picked.delete(id);}); // only defects that can be seen stay ticked
   const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-  get('wCount').textContent=plural(issues.length,(resolved?'resolved':'pending')+' defect')+' in '+plural(list.length,'check');
+  get('wCount').textContent=plural(issues.length,(resolved?'resolved':show==='repeat'?'repeat':'pending')+(show==='repeat'?' problem':' defect'))+' in '+plural(list.length,'check');
   get('wAll').hidden=!list.length;get('wMore').hidden=list.length<=shown.length;get('wMore').textContent='Show more ('+(list.length-shown.length)+' checks left)';
   get('wList').replaceChildren(...(shown.length?shown.map(c=>workCard(c,resolved)):[node('p',resolved?'Nothing has been marked resolved here yet.':'Nothing is pending here. Choose another location, department or product.','empty')]));
   renderBar();
@@ -327,14 +338,14 @@ function workCard(issues,resolved){
   let all;const sync=()=>{if(all){const n=boxes.filter(b=>b.checked).length;all.checked=n===boxes.length;all.indeterminate=n>0&&n<boxes.length;}renderBar();};
   const line=(text,css)=>{const l=node('label',undefined,'tick'+(css||'')),b=node('input'),t=node('span',text);b.type='checkbox';l.append(b,t);card.append(l);return[b,t];};
   if(issues.length>1){[all]=line('Select all '+issues.length,' all');all.onchange=()=>{issues.forEach((x,n)=>{boxes[n].checked=all.checked;state.picked[all.checked?'add':'delete'](x.id);});sync();};}
-  issues.forEach(x=>{const [b,t]=line(x.defect);b.checked=state.picked.has(x.id);if(x.remark)t.append(node('small','Remark: '+x.remark));note(t,resolved?'Resolved '+x.resolved.slice(0,-3)+(x.resolvedBy?' by '+x.resolvedBy:''):x.reopened);
+  issues.forEach(x=>{const [b,t]=line(x.defect);b.checked=state.picked.has(x.id);if(x.remark)t.append(node('small','Remark: '+x.remark));note(t,resolved?'Resolved '+x.resolved.slice(0,-3)+(x.resolvedBy?' by '+x.resolvedBy:''):x.reopened);story(t,x);
     b.onchange=()=>{state.picked[b.checked?'add':'delete'](x.id);sync();};boxes.push(b);});
   if(all){const n=boxes.filter(b=>b.checked).length;all.checked=n===boxes.length;all.indeterminate=n>0&&n<boxes.length;}
   return card;
 }
 // The bar at the bottom shows what is ticked, or offers Undo just after saving
 function renderBar(){
-  const n=state.picked.size,resolve=get('wShow').value==='pending',u=state.undo;
+  const n=state.picked.size,resolve=get('wShow').value!=='resolved',u=state.undo;
   get('wBar').hidden=!n&&!u;if(!n&&!u)return;
   get('wBarText').textContent=n?n+' selected':u.ids.length+(u.resolve?' marked resolved':' reopened');
   get('wNone').textContent=n?'Clear':'Close';
@@ -347,7 +358,7 @@ function saveMany(ids,resolve,undoing){
 }
 function barSave(){
   if(state.busy)return;
-  const ids=[...state.picked],resolve=get('wShow').value==='pending';
+  const ids=[...state.picked],resolve=get('wShow').value!=='resolved';
   if(!ids.length){if(state.undo)saveMany(state.undo.ids,!state.undo.resolve,true);return;}
   if(ids.length>200){setStatus('Please select 200 defects or fewer at a time.',true);return;}
   const chosen=state.data[get('wShow').value].filter(i=>state.picked.has(i.id)),models=[...new Set(chosen.map(i=>i.model||i.product))];
